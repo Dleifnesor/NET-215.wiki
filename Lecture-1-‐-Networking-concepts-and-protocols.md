@@ -1,4 +1,4 @@
-Types of Layered models
+Types of Layered Models
 
 Protocol model:
 
@@ -24,7 +24,7 @@ Network: The data that the computer is sending/receiving
 
 Letter: The body of the letter
 
-“To whom it may concern, I would like to commend your organization for the excellent service I received….”
+“To whom it may concern, I commend your organization for the excellent service I received….”
 
 ***
 
