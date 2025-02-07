@@ -34,6 +34,8 @@ A malicious actor sends falsified ARP (Address Resolution Protocol) messages ove
 
 ### Gratuitous ARP
 
+an unsolicited ARP Reply
+
 o A gratuitous ARP is basically an ARP response that never had a request for it and is how most ARP spoofing programs work.
 
 o Used legitimately if an IP or MAC address changes so ARP tables of other hosts can be updated.
