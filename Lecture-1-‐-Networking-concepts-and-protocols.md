@@ -1,4 +1,4 @@
-Types of Layered Models
+# Types of Layered Models
 
 Protocol model:
 
@@ -16,7 +16,7 @@ describes what has to be done at a particular layer, but not describe how it sho
 
 ***
 
-Application Layer (Layer 7)
+### Application Layer (Layer 7)
 
 Network: The data that the computer is sending/receiving
 
@@ -28,7 +28,7 @@ Letter: The body of the letter
 
 ***
 
-Presentation Layer (Layer 6)
+### Presentation Layer (Layer 6)
 
 Network: Compression, encryption, other encoding
 
@@ -36,14 +36,14 @@ Letter: Is it in code, abbreviated (texting?)
 
 ***
 
-Session Layer (Layer 5)
+### Session Layer (Layer 5)
 
 Network: Session set up and teardown
 
 Letter: Tracking Number
 
 ***
-Transport Layer (4)
+### Transport Layer (4)
 
 Network: Port numbers tell receiver what application the data is for
 
@@ -61,7 +61,7 @@ Dept. C9
 
 ***
 
-Network Layer (3)
+### Network Layer (3)
 
 Network: IP addresses of sender and receiver
 
@@ -70,7 +70,7 @@ Letter: Street address and zip code of sender and receiver
 
 ***
 
-Data Link Layer (2)
+### Data Link Layer (2)
 
 Network: Defines how the packets get onto the media
 
@@ -88,7 +88,7 @@ Drop it in mailbox
 
 ***
 
-Physical Layer (1)
+### Physical Layer (1)
 
 Network: Physically send the bits over media
 
