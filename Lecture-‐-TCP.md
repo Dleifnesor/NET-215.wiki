@@ -63,27 +63,44 @@ The handshake ensures both sender and receiver establish a reliable connection.
 | SYN-ACK | 0 | 1 | Server acknowledges and requests connection |
 | ACK | 1 | 1 | Client confirms connection |
 
-## TCP Connection Termination
-A TCP connection ends using a **four-step termination process**:
-1. **FIN** – The initiating device requests termination.
-2. **ACK** – The other device acknowledges.
-3. **FIN** – The receiving device also requests termination.
-4. **ACK** – Final acknowledgment to close the connection.
+## TCP Sequence and Acknowledgment Numbers
+TCP assigns a **32-bit random sequence number** for each new connection. These numbers track data transmission and ensure proper ordering.
 
-## TCP Sequence Numbers
-TCP assigns **32-bit random sequence numbers** to each session. 
-- **Why random?** To prevent attacks like session hijacking.
-- **How does it work?** Each data byte has a sequence number; acknowledgments track received data.
+### How Sequence Numbers Work
+- **Each byte sent over TCP has a unique sequence number.**
+- When data is transmitted, the sequence number increments by the number of bytes sent.
+- The receiver uses the acknowledgment number to inform the sender of received data.
 
-### Sequence Number Example:
-- Initial SEQ = **500**
-- Data Sent = **2960 bytes**
-- ACK sent = **3460** (500 + 2960)
+### Example:
+1. **Client sends data** with **SEQ = 1000** and **100 bytes** of data.
+2. **Server receives data** and responds with **ACK = 1100** (indicating it received bytes 1000-1099 and expects byte 1100 next).
+3. If the client sends **another 200 bytes**, the next SEQ = **1100**, and the server will respond with **ACK = 1300**.
 
-## Sequence and Acknowledgment Tracking
-- TCP tracks **bytes**, not packets.
-- **Acknowledgments** confirm received bytes and request the next expected byte.
-- **Retransmission:** If an ACK isn’t received, TCP **re-sends** the missing data.
+### How Acknowledgment Numbers Work
+- The **ACK number** represents the next byte the receiver expects.
+- If a packet is lost, the receiver does not increment the ACK number, signaling the sender to **retransmit** missing data.
+- TCP **does not require an ACK for every packet**—it can acknowledge multiple packets at once.
+
+### Sequence Number and Acknowledgment Example in a Data Transfer
+| Step | Sender SEQ # | Receiver ACK # | Data Sent |
+|------|------------|------------|----------|
+| Client → Server | 1000 |  | Sends 500 bytes |
+| Server → Client |  | 1500 | ACKs receipt, expects byte 1500 next |
+| Client → Server | 1500 |  | Sends 300 bytes |
+| Server → Client |  | 1800 | ACKs receipt, expects byte 1800 next |
+
+## TCP Retransmission and Recovery
+TCP ensures reliability through **retransmission** mechanisms:
+- If the sender does not receive an ACK within a timeout period, it **retransmits** the data.
+- If an out-of-order packet is received, TCP buffers it and requests retransmission of missing packets.
+- **Duplicate ACKs** signal that a packet is missing, prompting **fast retransmission**.
+
+### Retransmission Example
+1. **Client sends SEQ = 1000 (500 bytes).**
+2. **Server does not receive packet 1000-1499** due to network loss.
+3. **Server sends duplicate ACK (ACK = 1000) to indicate missing data.**
+4. **Client retransmits SEQ = 1000 (500 bytes).**
+5. **Server receives it, processes it, and sends ACK = 1500.**
 
 ## TCP in Wireshark
 - **Wireshark captures TCP sequences** but displays **Relative Sequence Numbers** (SEQ starts at 0 for readability).
