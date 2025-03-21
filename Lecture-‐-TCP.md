@@ -107,3 +107,134 @@ TCP ensures reliability through **retransmission** mechanisms:
 - **Example:**
   - **Packet 57:** Client sends **SYN, SEQ = 4084793652**
   - **Packet 58:** Server replies with **SYN-ACK, SEQ = 3363835525, ACK = 4084793653**
+
+### TCP Features
+
+- **Connection Orientation**  
+  - An application must first request a connection to a destination.
+- **Point-to-Point Communication**  
+  - Each TCP connection has exactly two endpoints.
+- **Complete Reliability**  
+  - TCP guarantees that the data sent across a connection will be delivered completely and in order.
+- **Full Duplex Communication**  
+  - Allows data to flow in either direction at the same time.
+
+### TCP Reliability
+
+- Rather than just sending data in a message and saying "off you go," TCP carefully keeps track of the data it sends.
+- **Key Requirements:**
+  - **Reliability:** Ensuring that data sent actually arrives at its destination, detecting missing data, and resending it.
+  - **Data Flow Control:** Managing the rate at which data is sent so the receiver is not overwhelmed.
+
+### TCP: Sliding Window Acknowledgment System
+
+- Assigns a unique consecutive sequence number based on bytes sent.
+- The receiver uses sequence numbers to reorder data.
+- Helps discard duplicate packets and identify missing ones.
+
+### Positive Acknowledgment with Retransmission (PAR)
+
+- Message 4 is lost in transit.
+- Using message IDs (SEQ# in TCP), the receiver sets a limit on messages it can receive with each ACK.
+- The sender uses a timer.
+
+### TCP: Sliding Windows
+
+- Sequence numbers alone are not enough.
+- Challenges:
+  - What if Device B cannot handle all packets at once?
+  - What if B needs time to reorder packets or detect missing ones?
+  - Should B acknowledge every packet or acknowledge multiple at once?
+
+### TCP Window Size
+
+- The receiver informs the sender of the number of bytes it can receive (TCP Receive Window).
+- The sender cannot send more than the window size before receiving an ACK.
+- If the receiver cannot process data fast enough:
+  - The receive buffer fills.
+  - The receiver reduces TCP window size in ACKs.
+  - Alerts sender to reduce the amount of data sent.
+
+### TCP Sliding Windows: General Principles
+
+- Improve efficiency and reliability by:
+  - Receiver indicating how many bytes it can handle at a time.
+  - Sender adjusting how many bytes it sends before waiting for an ACK.
+
+### TCP Sliding Windows: Handshake
+
+- Client and Server set initial Window Size during the handshake.
+- Server often has a smaller window size (sends data), e.g., 5,840.
+- Client has a larger window size (receives data), e.g., 65,535.
+
+### TCP Sliding Window: Data Transfer
+
+- The client adjusts its receive window dynamically.
+- Example:
+  - Window size set to 62,215, then reduced to 59,965 in ACKs.
+  - There is still space in the buffer.
+  - If the client catches up, it increases the window size.
+
+### TCP Zero Window
+
+- A zero window size indicates that the receive buffer is full.
+- Possible causes:
+  - Stuck processor.
+  - Busy with another task.
+- Once the client is ready, it sends a TCP Window Update packet to resume flow.
+- Zero Window signals network performance issues.
+
+### TCP Window Size Scaling
+
+- On high-performance networks, 65,535 bytes between ACKs may be too low.
+- TCP Option: **Window Scale Factor** allows exponential increase.
+- **Formula:** `Window Scale = 2^X * 65,535` (X = scale factor, 1-14).
+- Example:
+  - SYN Packet with Window Scale = 7.
+  - `2^7 = 128` → Window Size multiplied by 128.
+  - Later packet: Window size = 229 → `229 * 128 = 29312`.
+
+### Retransmission Timer
+
+- Determines how long the sender waits for an ACK before resending.
+
+### Flow Control Challenges: Congestion
+
+- Congestion results in delay.
+- If congestion persists:
+  - The device runs out of memory and discards packets.
+  - Retransmissions add more packets, worsening congestion.
+- TCP mitigates congestion collapse by monitoring the network and adjusting.
+
+### Adaptive Retransmission
+
+- TCP does not use a fixed timeout.
+- It estimates round-trip time (RTT) adaptively.
+- Example RTT measurements:
+  - `RTT1 = 45ms, RTT2 = 50ms, RTT3 = 47ms, RTT4 = 48ms`
+  - Average RTT = `47.5ms`
+- If RTTs increase, TCP detects a slowdown.
+
+### TCP Estimated RTT
+
+- TCP continuously estimates RTT using an exponential weighted moving average.
+- Helps adjust the retransmission timer dynamically.
+
+### How TCP Monitors Delays
+
+- TCP measures RTT for each connection by recording when a message is sent and when a response arrives.
+- Subtracting the send time from the receive time gives the RTT estimate.
+
+### TCP Adaptive Retransmission in Action
+
+- **Constant Delay:**
+  - TCP sets retransmission timeout slightly longer than the mean RTT.
+- **Varying Delay:**
+  - TCP increases timeout beyond the mean to accommodate spikes.
+
+### NET-215 Key Takeaways
+
+- TCP is designed for reliable, connection-oriented communication.
+- Uses unique sequence numbers and acknowledgments.
+- Sliding Windows regulate data flow.
+- Retransmission Timers help detect lost packets and adjust to network conditions.
