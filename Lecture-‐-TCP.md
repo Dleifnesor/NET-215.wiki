@@ -232,7 +232,7 @@ TCP ensures reliability through **retransmission** mechanisms:
 - **Varying Delay:**
   - TCP increases timeout beyond the mean to accommodate spikes.
 
-### NET-215 Key Takeaways
+### Takeaways
 
 - TCP is designed for reliable, connection-oriented communication.
 - Uses unique sequence numbers and acknowledgments.
