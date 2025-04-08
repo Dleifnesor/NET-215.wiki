@@ -1,6 +1,7 @@
 # IPv6 vs. IPv4
 
-## Overview  
+***
+ 
 Internet Protocol (IP) is the fundamental protocol for network communication. IPv4 has been the dominant standard but is now being replaced by IPv6 due to address exhaustion.
 
 ## IPv4 vs. IPv6 Comparison  
