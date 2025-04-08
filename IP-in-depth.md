@@ -20,6 +20,7 @@ Internet Protocol (IP) is the fundamental protocol for network communication. IP
 | **Checksum Field** | Present | Removed (handled by upper layers) |
 
 ## IPv4 Header Format  
+![image](https://github.com/user-attachments/assets/a6617146-bbdd-472f-a405-12fafb71146b)
 
 # Breakdown of an IPv6 Address
 
@@ -51,12 +52,6 @@ For an IPv6 address like `2001:0db8:85a3:0000:0000:8a2e:0370:7334`, the breakdow
 
 This structure allows IPv6 to provide **vast address space** for routing and addressing large-scale networks and devices.
 
-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+ | Version | IHL | Type of Service | Total Length | +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+ | Identification |Flags| Fragment Offset | +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+--+-+-+-+-+-+-+-+-+ | Time to Live | Protocol | Header Checksum | +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+--+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-++ | Source IP Address |  | Destination IP Address | +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+--+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-++-+-+-+-+-+ | Options (if any) + Padding | +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-
-
-pgsql
-Copy
-Edit
-
 ### Important IPv4 Header Fields  
 - **Version**: Always `4` for IPv4.  
 - **Time to Live (TTL)**: Prevents packets from looping forever (decremented at each hop).  
@@ -66,12 +61,8 @@ Edit
 ---
 
 ## IPv6 Header Format  
+![image](https://github.com/user-attachments/assets/41a17eaa-b851-4887-a3bd-12dcee215c2f)
 
-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+ |Version| Traffic Class | Flow Label | +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+--+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+ | Payload Length | Next Header | Hop Limit | +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-++-+-+-+-+-+-+-+ | Source IP Address |  | Destination IP Address | +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-
-
-markdown
-Copy
-Edit
 
 ### Important IPv6 Header Fields  
 - **Version**: Always `6` for IPv6.  
