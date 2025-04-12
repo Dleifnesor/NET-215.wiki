@@ -134,31 +134,49 @@ Edit
 If multiple routers exist, configure **OSPFv3** for **dynamic routing**.
 
 - Enable OSPFv3 on Router:
-Router(config)# ipv6 router ospf 1 Router(config-router)# router-id 1.1.1.1 Router(config-router)# exit
+Router(config)# 
+```bash
+ipv6 router ospf 1 
+```
 
-vbnet
-Copy
-Edit
+Router(config-router)#
+```bash
+router-id 1.1.1.1 
+```
+
+Router(config-router)# 
+```bash
+exit
+```
+
 - Assign OSPFv3 to an Interface:
-Router(config)# interface GigabitEthernet0/1 Router(config-if)# ipv6 ospf 1 area 0
+Router(config)# 
+```bash
+interface GigabitEthernet0/1 Router
+```
 
-markdown
-Copy
-Edit
+(config-if)# 
+
+```bash
+ipv6 ospf 1 area 0
+```
+
 
 ## Additional Troubleshooting Commands
 
 - Check router advertisement messages:
-Router# debug ipv6 icmp
+Router# 
+```bash
+debug ipv6 icmp
+```
 
-diff
-Copy
-Edit
+
 - Check IPv6 neighbors:
-Router# show ipv6 neighbors
 
-diff
-Copy
-Edit
+Router# 
+```bash
+show ipv6 neighbors
+```
+
 - Check OSPFv3 status:
 Router# show ipv6 ospf neighbor
