@@ -179,4 +179,7 @@ show ipv6 neighbors
 ```
 
 - Check OSPFv3 status:
-Router# show ipv6 ospf neighbor
+Router# 
+```bash
+show ipv6 ospf neighbor
+```
