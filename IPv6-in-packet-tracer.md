@@ -7,13 +7,20 @@ IPv6 is the successor to IPv4, providing a **larger address space**, **better se
 By default, IPv6 is **not enabled** on Cisco routers. It must be manually activated.
 
 - Enter Global Configuration Mode:
-Router> enable Router# configure terminal
+Router> 
+```bash
+enable Router# configure terminal
+```
 
 diff
 Copy
 Edit
 - Enable IPv6 routing:
-Router(config)# ipv6 unicast-routing
+Router(config)# 
+
+```bash
+ipv6 unicast-routing
+```
 
 vbnet
 Copy
@@ -22,26 +29,37 @@ Edit
 ## Assign an IPv6 Address to an Interface
 
 - Select an interface:
-Router(config)# interface GigabitEthernet0/0
+Router(config)# 
+```bash
+interface GigabitEthernet0/0
+```
 
 css
 Copy
 Edit
 - Assign a global unicast IPv6 address:
-Router(config-if)# ipv6 address 2001:db8:1::1/64
+Router(config-if)# 
+
+```bash
+ipv6 address 2001:db8:1::1/64
+```
 
 css
 Copy
 Edit
 - Assign a link-local address:
-Router(config-if)# ipv6 address FE80::1 link-local
-
+Router(config-if)# 
+```bash
+ipv6 address FE80::1 link-local
+```
 csharp
 Copy
 Edit
 - Enable the interface:
-Router(config-if)# no shutdown
-
+Router(config-if)# 
+```bash
+no shutdown
+```
 markdown
 Copy
 Edit
@@ -69,8 +87,9 @@ sql
 Copy
 Edit
 - Ping between devices from the PC:
+```bash
 ping 2001:db8:1::1
-
+```
 markdown
 Copy
 Edit
@@ -80,8 +99,29 @@ Edit
 Instead of manually assigning IPs, you can enable **SLAAC** to allow devices to **auto-configure addresses**.
 
 - Configure Router to Send Router Advertisements:
-Router(config)# interface GigabitEthernet0/0 Router(config-if)# ipv6 address 2001:db8:1::/64 eui-64 Router(config-if)# ipv6 nd other-config-flag Router(config-if)# ipv6 nd ra lifetime 1800 Router(config-if)# no shutdown
+Router(config)# 
+```bash
+interface GigabitEthernet0/0 
+```
 
+Router(config-if)# 
+```bash
+ipv6 address 2001:db8:1::/64 eui-64 
+```
+
+Router(config-if)# 
+```bash
+ipv6 nd other-config-flag 
+```
+Router(config-if)# 
+```bash
+ipv6 nd ra lifetime 1800 
+```
+
+Router(config-if)# 
+```bash
+no shutdown
+```
 markdown
 Copy
 Edit
