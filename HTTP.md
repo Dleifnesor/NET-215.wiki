@@ -1,6 +1,6 @@
 # Introduction to HTTP
 
-## 🌐 Foundations of the Web
+##  Foundations of the Web
 
 The web operates on three foundational technologies:
 
@@ -15,7 +15,7 @@ The web operates on three foundational technologies:
 
 ---
 
-## 📄 Web Resources
+##  Web Resources
 
 A **web resource** is any content served by a web server. It may be:
 
@@ -31,7 +31,7 @@ Generated in real time by server-side applications:
 
 ---
 
-## 🔗 URIs and URLs
+##  URIs and URLs
 
 - A **URI** (Uniform Resource Identifier) is a unique name for a web resource.
 - A **URL** is the most common type of URI and points to the *location* of a resource.
@@ -43,20 +43,20 @@ http://www.joes-hardware.com/specials/saw-blade.gif
 
 ---
 
-## 🌍 Absolute vs. Relative URLs
+##  Absolute vs. Relative URLs
 
 | Type     | Definition                       | Example                                |
 |----------|----------------------------------|----------------------------------------|
 | Absolute | Full path including domain       | `http://example.com/images/pic.jpg`    |
 | Relative | Path relative to current site    | `images/pic.jpg`, `../about/page.html` |
 
-📌 **Rules:**
+ **Rules:**
 - Use **relative** paths for internal links.
 - Use **absolute** paths for external links.
 
 ---
 
-## 📁 Understanding Web Roots
+##  Understanding Web Roots
 
 Web paths begin from the **web root**, not the server's full filesystem.
 
@@ -69,11 +69,11 @@ URL: `http://test.com/cncs/cyber.html`
 - Apache: `/var/www/html/cncs/cyber.html`  
 - IIS: `C:\InetPub\cncs\cyber.html`
 
-❌ `http://test.com/var/www/html/cncs/cyber.html` won't work.
+ `http://test.com/var/www/html/cncs/cyber.html` won't work.
 
 ---
 
-## 🔌 HTTP and TCP/IP
+##  HTTP and TCP/IP
 
 HTTP relies on TCP/IP for network communications.
 
@@ -89,11 +89,11 @@ http://www.netscape.com:80/index.html
 http://www.netscape.com/index.html
 ```
 
-💡 DNS resolves hostnames to IPs.
+ DNS resolves hostnames to IPs.
 
 ---
 
-## 🔓 HTTP Privacy
+##  HTTP Privacy
 
 HTTP is **not secure**:
 - Anyone can read data (forms, cookies, headers).
@@ -101,7 +101,7 @@ HTTP is **not secure**:
 
 ---
 
-## 📝 Forms
+##  Forms
 
 HTML forms collect and submit user input:
 
@@ -140,11 +140,11 @@ Your email address is: <?php echo $_GET["email"]; ?>
 | Browser history         | Yes                            | No                            |
 | Bookmarkable            | Yes                            | No                            |
 | Length restrictions     | Yes                            | No                            |
-| Use with sensitive data | ❌ No                          | ✅ Yes                         |
+| Use with sensitive data |  No                          |  Yes                         |
 
 ---
 
-## 📬 HTTP Messages
+##  HTTP Messages
 
 Two types:
 - **Request** (from client)
@@ -161,7 +161,7 @@ Header: Value
 
 ---
 
-## 📩 Example HTTP Request
+##  Example HTTP Request
 
 ```
 GET /index.html HTTP/1.1
@@ -173,7 +173,7 @@ If-Modified-Since: Sat, 28 Nov 2009 03:50:37 GMT
 
 ---
 
-## 📤 Example HTTP Response
+##  Example HTTP Response
 
 ```
 HTTP/1.1 200 OK
@@ -188,7 +188,7 @@ Content-Encoding: gzip
 
 ---
 
-## 🧠 Important Headers
+##  Important Headers
 
 ### Request Headers:
 - **Host** – Domain to request
@@ -203,7 +203,7 @@ Content-Encoding: gzip
 
 ---
 
-## ✅ HTTP Status Codes
+##  HTTP Status Codes
 
 | Code | Description                        |
 |------|------------------------------------|
@@ -215,6 +215,6 @@ Content-Encoding: gzip
 | 403  | Forbidden                          |
 | 404  | Not Found                          |
 | 500  | Internal Server Error              |
-| 418  | 🫖 I'm a teapot (nerds)        |
+| 418  |  I'm a teapot (nerds)        |
 
 ---
