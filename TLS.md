@@ -34,8 +34,3 @@ Step | Action | Description
 <pre><code>master_secret = PRF(pre_master_secret, "master secret", R1 + R2)
 </code></pre>
 <p>Where <code inline="">PRF</code> is a pseudo-random function defined by the TLS specification.</p>
-<h2>Summary</h2>
-<p>TLS secures data by using public-key cryptography to securely negotiate a shared secret (the master key), which is then used with symmetric encryption for efficient data transfer. The pre-master secret plays a crucial role in generating this shared key securely.</p>
-<p>This mechanism ensures confidentiality, integrity, and authentication—cornerstones of secure communication over the internet.</p></body></html><!--EndFragment-->
-</body>
-</html>
