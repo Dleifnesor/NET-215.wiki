@@ -118,6 +118,26 @@ HTML forms collect and submit user input:
 ```
 GET /welcome_get.php?name=adam&email=ag@test.com HTTP/1.1
 ```
+# * Types of HTTP Methods
+
+HTTP defines a number of request methods that indicate the desired action to be performed on a resource.
+
+| Method   | Description |
+|----------|-------------|
+| **GET**     | Retrieves data from the server. Should not have any side effects. |
+| **POST**    | Sends data to the server to create or process a resource. Often used with forms. |
+| **PUT**     | Replaces or creates a resource at a specific URI. Idempotent. |
+| **DELETE**  | Removes the specified resource from the server. |
+| **HEAD**    | Same as GET, but returns only headers (no response body). Useful for testing links or caching. |
+| **OPTIONS** | Describes the communication options for the target resource. Often used in CORS (Cross-Origin Resource Sharing). |
+| **PATCH**   | Applies partial updates to a resource. |
+| **TRACE**   | Echoes the received request so the client can see what (if any) changes or additions have been made by intermediate servers. |
+
+### Notes on Method Behavior
+
+- **Safe methods**: GET, HEAD, OPTIONS, TRACE — do not modify data.
+- **Idempotent methods**: GET, PUT, DELETE, HEAD, OPTIONS — can be repeated without causing additional effects.
+- **Non-idempotent methods**: POST, PATCH — may result in changes each time they're repeated.
 
 ### Example PHP Script:
 ```php
