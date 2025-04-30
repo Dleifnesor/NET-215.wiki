@@ -28,22 +28,25 @@ Anyone able to access a network packet can:
 
 ---
 
-## HTML Forms Overview
+## Forms in HTML
 
-Web forms (`<form>`) allow users to submit data to a server. The form defines:
-- **action**: URL where the data is sent,
-- **method**: HTTP method used, typically `GET` or `POST`.
+A form (`<form>`) on a webpage allows a user to enter data to:
+- Be **processed client-side** (e.g., with JavaScript), or
+- Be **submitted server-side** (e.g., PHP scripts via GET or POST).
 
-Example:
+Basic structure:
 ```html
-<form action="submit.php" method="get">
-  <!-- Input fields -->
+<form action="endpoint.php" method="get|post">
+  <input type="text" name="example">
 </form>
 ```
 
+- `action` specifies the server-side script URL.
+- `method` determines how the data is sent (`get` or `post`).
+
 ---
 
-## Example: GET Form
+## Example: HTML Form using GET
 
 ```html
 <html>
@@ -61,21 +64,66 @@ Example:
 </html>
 ```
 
-### Example GET Request Sent
+### Resulting GET Request:
+
 ```
-GET /welcome_get.php?name=Adam&email=adam@example.com HTTP/1.1
-Host: example.com
+GET /welcome_get.php?name=adam&email=ag@test.com HTTP/1.1
+Host: demo-site.com
 ```
 
 ---
 
-## Example: PHP Script (welcome_get.php)
+## Example: PHP Script Handling GET (`welcome_get.php`)
 
 ```php
 <html>
   <body>
     Welcome <?php echo $_GET["name"]; ?><br>
     Your email address is: <?php echo $_GET["email"]; ?>
+  </body>
+</html>
+```
+
+---
+
+## Example: HTML Form using POST
+
+```html
+<html>
+  <head>
+    <title>NET 225 POST Sample Form</title>
+  </head>
+  <body>
+    Hello NET 225 Student - Please provide the following for this simple POST form:<br>
+    <form action="welcome_post.php" method="post">
+      Name: <input type="text" name="name"><br>
+      E-mail: <input type="text" name="email"><br>
+      <input type="submit">
+    </form>
+  </body>
+</html>
+```
+
+### Resulting POST Request (Simplified):
+
+```
+POST /welcome_post.php HTTP/1.1
+Host: demo-site.com
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 42
+
+name=adam&email=ag@test.com
+```
+
+---
+
+## Example: PHP Script Handling POST (`welcome_post.php`)
+
+```php
+<html>
+  <body>
+    Welcome <?php echo $_POST["name"]; ?><br>
+    Your email address is: <?php echo $_POST["email"]; ?>
   </body>
 </html>
 ```
