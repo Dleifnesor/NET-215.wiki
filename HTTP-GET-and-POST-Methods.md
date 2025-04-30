@@ -15,6 +15,70 @@ HTTP messages consist of the following components:
 
 ---
 
+
+##  Example: GET Request (Form Submission)
+
+**Raw HTTP Request**
+```
+ /welcome_get.php?name=adam&email=ag@test.com HTTP/1.1
+Host: 192.168.1.212
+Connection: keep-alive
+Upgrade-Insecure-Requests: 1
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/61.0.3163.100 Safari/537.36
+Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8
+Referer: http://192.168.1.212/forms/GET-Form.html
+Accept-Encoding: gzip, deflate
+Accept-Language: en-US,en;q=0.8
+```
+
+- **Query Parameters** are in the URL.
+- No message body is present.
+- Visible in browser history and logs.
+- Example URL:
+  ```
+  http://192.168.1.212/welcome_get.php?name=adam&email=ag@test.com
+  ```
+
+---
+
+##  Example: POST Request (Form Submission)
+
+**Raw HTTP Request**
+```
+ /welcome_post.php HTTP/1.1
+Host: 192.168.1.212
+Connection: keep-alive
+Content-Length: 31
+Cache-Control: max-age=0
+Origin: http://192.168.1.212
+Upgrade-Insecure-Requests: 1
+Content-Type: application/x-www-form-urlencoded
+User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_11_6) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/61.0.3163.79 Safari/537.36
+Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,image/apng,*/*;q=0.8
+Referer: http://192.168.1.212/forms/POST-Form.html
+Accept-Encoding: gzip, deflate
+Accept-Language: en-US,en;q=0.8
+
+name=adam&email=adam%40test.com
+```
+
+- Data is sent in the **body**, not the URL.
+- Better suited for sensitive or large inputs.
+- Not stored in browser history.
+- Content is URL-encoded.
+
+---
+
+## Summary Comparison: GET vs POST (Request Format Perspective)
+
+| Aspect                  | GET                                         | POST                                          |
+|-------------------------|---------------------------------------------|-----------------------------------------------|
+| Data Location           | URL query string                            | Message body                                  |
+| Visibility              | Easily visible in browser and server logs   | Hidden from URL and history                   |
+| Max Data Length         | Limited by URL length (2k-8k chars)         | No practical limit for typical form data      |
+| Use Case                | Data retrieval, safe for bookmarks          | Data submission (login, messages, file upload)|
+| Risk with HTTP          | High – visible in transit/logs              | Moderate – still readable without HTTPS       |
+
 ## HTTP Message Privacy
 
 >  HTTP is not encrypted.
