@@ -1,4 +1,4 @@
-# 🔐 SSL/TLS vs S/MIME vs Code Signing Certificates
+# SSL/TLS vs S/MIME vs Code Signing Certificates
 
 This document compares three major certificate types:
 - **SSL/TLS Certificates** (for web encryption)
@@ -10,14 +10,14 @@ Also includes a researched comparison of:
 
 ---
 
-## 📊 Certificate Comparison Table
+##  Certificate Comparison Table
 
 | Feature                        | SSL/TLS Certificate                         | S/MIME Certificate                          | Code Signing Certificate                   |
 |-------------------------------|---------------------------------------------|---------------------------------------------|--------------------------------------------|
 | **Primary Use Case**          | Secure websites (HTTPS)                     | Secure email communication                  | Authenticate signed software               |
-| **Used on GitHub?**           | ✅ For HTTPS on `github.com`                | ⚠️ For commit signing (optional)            | ✅ For signed releases (optional)          |
+| **Used on GitHub?**           |  For HTTPS on `github.com`                |  For commit signing (optional)            |  For signed releases (optional)          |
 | **Data Encrypted**            | Web traffic                                 | Email content                                | No (used to verify software, not encrypt)  |
-| **Used to Sign Code?**        | ❌ No                                        | ✅ Possible for Git commits                 | ✅ Yes (binaries, installers, etc.)         |
+| **Used to Sign Code?**        |  No                                        |  Possible for Git commits                 |  Yes (binaries, installers, etc.)         |
 | **Format**                    | X.509 (.crt, .pem)                          | X.509 (.p12, .pfx)                           | X.509 (.pfx, .p12)                          |
 | **Verification Target**       | Server identity                             | Email sender identity                        | Publisher identity                          |
 | **Trust Anchors**             | Browsers / OS CA stores                     | Email clients                                | OS and software trust stores                |
@@ -27,7 +27,7 @@ Also includes a researched comparison of:
 
 ---
 
-## ✅ Code Signing Certificates
+##  Code Signing Certificates
 
 ### What They Do
 - Used to **digitally sign executables, scripts, and software packages**.
@@ -46,7 +46,7 @@ signtool sign /f cert.pfx /p your_password /tr http://timestamp.digicert.com /td
 
 ---
 
-## 🧪 Git Commit Signing with S/MIME (Recap)
+##  Git Commit Signing with S/MIME (Recap)
 
 ```bash
 # Configure Git to use your S/MIME certificate
@@ -61,22 +61,22 @@ git commit -S -m "Signed with S/MIME"
 
 ---
 
-## 🔄 Wildcard SSL vs SAN Certificate Comparison
+##  Wildcard SSL vs SAN Certificate Comparison
 
 | Feature                      | Wildcard SSL Certificate                 | SAN (Subject Alternative Name) Certificate       |
 |-----------------------------|------------------------------------------|--------------------------------------------------|
 | **Subdomain Coverage**      | All subdomains of a single domain        | Explicit list of domains/subdomains             |
 | **Example Coverage**        | `*.example.com` → a.example.com, b.example.com | `example.com`, `www.example.com`, `mail.example.org` |
-| **Root Domain Coverage**    | ✅ Yes                                    | ✅ Yes                                           |
-| **Cross-Domain Support**    | ❌ No (single domain only)                | ✅ Yes (multiple domains allowed)                |
-| **Ease of Management**      | ✅ Easy (single wildcard covers many)     | ⚠️ Must reissue to add domains                   |
+| **Root Domain Coverage**    |  Yes                                    |  Yes                                           |
+| **Cross-Domain Support**    |  No (single domain only)                |  Yes (multiple domains allowed)                |
+| **Ease of Management**      |  Easy (single wildcard covers many)     |  Must reissue to add domains                   |
 | **Common Use Cases**        | Large websites with many subdomains      | Multi-domain websites or services                |
 | **Example Providers**       | Let’s Encrypt, DigiCert, Sectigo         | Let’s Encrypt, DigiCert, GlobalSign             |
 | **Cost**                    | Generally lower                          | Often more expensive (depending on SANs)         |
 
 ---
 
-### 📌 When to Use Which?
+###  When to Use Which?
 
 - **Wildcard Certificate**
   - Best for managing many **subdomains under one root domain**.
@@ -88,7 +88,7 @@ git commit -S -m "Signed with S/MIME"
 
 ---
 
-## 📎 Further Reading
+##  Further Reading
 
 - [GitHub Docs: Signing commits](https://docs.github.com/en/authentication/managing-commit-signature-verification/about-commit-signature-verification)
 - [Microsoft Docs: SignTool.exe](https://learn.microsoft.com/en-us/windows/win32/seccrypto/signtool)
