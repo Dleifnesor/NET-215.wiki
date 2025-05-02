@@ -1015,6 +1015,10 @@ Use case | Simple retrievals, searches | Form submissions, uploads
 </ul>
 <h3 class="text-lg font-bold text-text-100 mt-1 -mb-1.5" level="3">Encryption in Transit: Complete Process</h3>
 <p class="whitespace-pre-wrap break-words">SSL/TLS process:</p>
+
+![image](https://github.com/user-attachments/assets/87383ea6-040d-4ff0-923b-96e260ce2479)
+
+
 <ol class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal space-y-1.5 pl-7" depth="0">
 <li class="whitespace-normal break-words" index="0">Systems exchange public keys (certificates)</li>
 <li class="whitespace-normal break-words" index="1">Use public/private key pairs to establish encrypted tunnel</li>
