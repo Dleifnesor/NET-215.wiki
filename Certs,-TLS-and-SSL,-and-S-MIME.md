@@ -88,11 +88,10 @@ git commit -S -m "Signed with S/MIME"
 
 ---
 
-##  Further Reading
+##  sources
 
 - [GitHub Docs: Signing commits](https://docs.github.com/en/authentication/managing-commit-signature-verification/about-commit-signature-verification)
 - [Microsoft Docs: SignTool.exe](https://learn.microsoft.com/en-us/windows/win32/seccrypto/signtool)
-- [SSL.com: Wildcard vs SAN Certificates](https://www.ssl.com/faqs/what-is-the-difference-between-a-wildcard-certificate-and-a-multi-domain-certificate/)
 - [Mozilla CA Policy](https://wiki.mozilla.org/CA)
 
 ---
